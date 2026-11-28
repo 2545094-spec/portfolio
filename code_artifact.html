@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전세은 | Dessert Creator in Progress</title>
+    <style>
+        /* =========================================
+           1. 기본 변수 및 초기화 (순수 CSS 디자인 토큰)
+           ========================================= */
+        :root {
+            --bg-cream: #FDF8F2;
+            --bg-card: #FFFFFF;
+            --bg-accent: #F4EAE0;
+            --primary-brown: #5C3A21;
+            --secondary-brown: #8C6239;
+            --point-coral: #E07A5F;
+            --text-dark: #2D231E;
+            --text-muted: #6E5D53;
+            --border-light: #E6D7C8;
+            --shadow-soft: 0 10px 25px rgba(92, 58, 33, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* =========================================
+           2. 레이아웃 및 공통 컴포넌트
+           ========================================= */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: var(--bg-accent);
+            color: var(--secondary-brown);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 2.1rem;
+            color: var(--primary-brown);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* =========================================
+           3. 상단 내비게이션 바
+           ========================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(253, 248, 242, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-brown);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--point-coral);
+        }
+
+        /* =========================================
+           4. 히어로 섹션 (메인 인트로)
+           ========================================= */
+        .hero {
+            padding: 60px 0 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            background-color: var(--bg-card);
+            padding: 50px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: #FFF0EB;
+            color: var(--point-coral);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            line-height: 1.3;
+            color: var(--primary-brown);
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .hero-title span {
+            color: var(--point-coral);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-brown);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-brown);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-cream);
+            color: var(--primary-brown);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-accent);
+        }
+
+        .hero-image-box {
+            text-align: center;
+            background-color: var(--bg-cream);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 2px dashed var(--border-light);
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            border-radius: var(--radius-sm);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           5. 자기소개 & 역량 (About & Skills)
+           ========================================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background-color: var(--bg-card);
+            padding: 28px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+        }
+
+        .info-card h3 {
+            color: var(--primary-brown);
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-list li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .info-list li::before {
+            content: "•";
+            color: var(--point-coral);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .quote-banner {
+            background-color: var(--primary-brown);
+            color: #FFFFFF;
+            padding: 28px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .ai-tools-box {
+            background-color: var(--bg-card);
+            padding: 32px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .ai-tools-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .tool-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tool-badge {
+            background-color: var(--bg-accent);
+            color: var(--primary-brown);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+
+        .ai-usage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .ai-usage-item {
+            background-color: var(--bg-cream);
+            padding: 18px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--primary-brown);
+        }
+
+        /* =========================================
+           6. 프로젝트 갤러리 (이번 학기 결과물)
+           ========================================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-thumb {
+            width: 100%;
+            min-height: 300px;
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .project-thumb img {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* 두 번째 결과물(PPT 문서)을 위한 CSS 시각화 카드 */
+        .ppt-preview-mock {
+            width: 88%;
+            min-height: 220px;
+            background: linear-gradient(135deg, #FFFDF9 0%, #F5E6D3 100%);
+            border-radius: var(--radius-sm);
+            border: 1px solid #DEC8B0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+        }
+
+        .ppt-preview-mock .ppt-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--point-coral);
+            margin-bottom: 6px;
+        }
+
+        .ppt-preview-mock h4 {
+            font-size: 1.1rem;
+            color: var(--primary-brown);
+            margin-bottom: 8px;
+        }
+
+        .ppt-preview-mock p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .project-body {
+            padding: 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-meta {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--point-coral);
+            margin-bottom: 8px;
+        }
+
+        .project-title {
+            font-size: 1.35rem;
+            color: var(--primary-brown);
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           7. 최종 목표 (My Dream 로드맵)
+           ========================================= */
+        .dream-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .dream-step {
+            background-color: var(--bg-card);
+            padding: 30px 24px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background-color: var(--point-coral);
+            color: #FFFFFF;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 14px;
+        }
+
+        .dream-step h3 {
+            color: var(--primary-brown);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .dream-step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           8. 연락처 섹션 (Contact)
+           ========================================= */
+        .contact-box {
+            background-color: var(--bg-card);
+            padding: 45px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .contact-items {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .contact-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-cream);
+            border: 1px solid var(--border-light);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary-brown);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .contact-chip:hover {
+            background-color: var(--bg-accent);
+        }
+
+        /* 복사 완료 알림 토스트 (alert 대체) */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--primary-brown);
+            color: #FFFFFF;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================
+           9. 상세보기 모달 창
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(45, 35, 30, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            max-width: 600px;
+            width: 100%;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-cream);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--primary-brown);
+        }
+
+        /* =========================================
+           10. 푸터 & 반응형 디자인
+           ========================================= */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+                text-align: center;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .about-grid, .dream-grid {
+                grid-template-columns: 1fr;
+            }
+            .ai-usage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 14px;
+                font-size: 0.85rem;
+            }
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 내비게이션 -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">🥐 Se-Eun's Bakery</a>
+            <nav class="nav-links">
+                <a href="#about">자기소개</a>
+                <a href="#skills">역량 & AI</a>
+                <a href="#gallery">프로젝트</a>
+                <a href="#dream">목표</a>
+                <a href="#contact">연락처</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. 메인 히어로 섹션 -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <span class="hero-tag">Dessert Creator in Progress</span>
+                        <h1 class="hero-title">
+                            AI와 함께 성장하는<br>
+                            제과제빵학과 <span>전세은</span>입니다
+                        </h1>
+                        <p class="hero-subtitle">
+                            정교한 베이킹 기본기 위에 생성형 AI의 창의력을 더해,<br>
+                            세상에 단 하나뿐인 시그니처 디저트를 기획하고 만드는 파티시에를 꿈꿉니다.
+                        </p>
+                        <div class="hero-btns">
+                            <a href="#gallery" class="btn btn-primary">학기 결과물 보기</a>
+                            <a href="#contact" class="btn btn-outline">연락처 확인하기</a>
+                        </div>
+                    </div>
+                    <div class="hero-image-box">
+                        <!-- GitHub Pages에 올릴 때 같은 폴더의 character.png (또는 character.png.png) 이미지를 자동으로 불러옵니다 -->
+                        <img src="character.png" alt="제과제빵학과 전세은 파티시에 캐릭터 일러스트"
+                             onerror="if(!this.dataset.tried){this.dataset.tried=1; this.src='character.png.png';}">
+                        <p class="image-caption">✨ 제미나이(Gemini)로 제작한 파티시에 캐릭터 일러스트</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 자기소개 섹션 (About Me) -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">ABOUT ME</span>
+                    <h2 class="section-title">자기소개</h2>
+                    <p class="section-desc">제과제빵학과 2545094 전세은입니다.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="info-card">
+                        <h3>🎓 프로필 & 관심사</h3>
+                        <ul class="info-list">
+                            <li><strong>전공:</strong> 제과제빵학과 (2545094 전세은)</li>
+                            <li><strong>관심사:</strong> 신제품 디저트 개발, 시즌 메뉴 기획</li>
+                            <li><strong>관심 분야:</strong> 프랑스 디저트, 베이커리 트렌드</li>
+                            <li><strong>목표:</strong> 나만의 디저트 팝업 스토어 운영</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🍰 Baking Skills</h3>
+                        <ul class="info-list">
+                            <li>반죽(Mixing)과 발효(Fermentation) 이해</li>
+                            <li>굽기(Baking Process) 공정 학습</li>
+                            <li>데코레이션 및 플레이팅</li>
+                            <li>레시피 표준화와 품질관리</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>✨ My Strength</h3>
+                        <ul class="info-list">
+                            <li>새로운 메뉴 아이디어 기획</li>
+                            <li>꾸준한 실습과 반복 연습</li>
+                            <li>트렌드 및 소비자 분석</li>
+                            <li>협업과 소통 능력</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="quote-banner">
+                    "실패한 레시피도 데이터로 활용하며 개선합니다."
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. AI × Baking 역량 섹션 -->
+        <section id="skills" style="background-color: var(--bg-accent);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">AI × BAKING</span>
+                    <h2 class="section-title">AI × Baking</h2>
+                    <p class="section-desc">제과제빵 학습과 기획 과정에 활용하고 있는 AI 도구입니다.</p>
+                </div>
+
+                <div class="ai-tools-box">
+                    <div class="ai-tools-header">
+                        <h3 style="color: var(--primary-brown); font-size: 1.2rem;">🛠️ 활용 AI</h3>
+                        <div class="tool-badges">
+                            <span class="tool-badge">ChatGPT</span>
+                            <span class="tool-badge">Claude</span>
+                            <span class="tool-badge">Gemini</span>
+                            <span class="tool-badge">NotebookLM</span>
+                            <span class="tool-badge">Kling</span>
+                            <span class="tool-badge">Copilot</span>
+                        </div>
+                    </div>
+
+                    <div class="ai-usage-grid">
+                        <div class="ai-usage-item">💡 신메뉴 컨셉 기획</div>
+                        <div class="ai-usage-item">📊 레시피 개선</div>
+                        <div class="ai-usage-item">💰 원가 계산 보조</div>
+                        <div class="ai-usage-item">📱 SNS 홍보 콘텐츠 제작</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 프로젝트 갤러리 (이번 학기 결과물 2개 이상 필수 조건 충족) -->
+        <section id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">PROJECT GALLERY</span>
+                    <h2 class="section-title">프로젝트 갤러리</h2>
+                    <p class="section-desc">이번 학기 제작한 결과물입니다.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- 결과물 1: 캐릭터 일러스트 이미지 -->
+                    <article class="project-card">
+                        <div class="project-thumb">
+                            <img src="character.png" alt="파티시에 캐릭터 및 베이킹 도구 일러스트"
+                                 onerror="if(!this.dataset.tried){this.dataset.tried=1; this.src='character.png.png';}">
+                        </div>
+                        <div class="project-body">
+                            <div>
+                                <div class="project-meta">결과물 01 · 이미지 (Image) · 활용 AI: 제미나이 (Gemini)</div>
+                                <h3 class="project-title">파티시에 캐릭터 일러스트</h3>
+                                <p class="project-desc">
+                                    생성형 AI <strong>제미나이(Gemini)</strong>를 활용해 제작한 작품으로, 크루아상 트레이를 든 파티시에 캐릭터와 베이킹 도구(딸기 케이크, 거품기, 밀대, 짤주머니 등)가 어우러진 일러스트입니다.
+                                </p>
+                            </div>
+                            <button class="btn btn-outline" onclick="openModal('modal1')">작품 상세 내용 보기</button>
+                        </div>
+                    </article>
+
+                    <!-- 결과물 2: 5주차 자기소개 프레젠테이션 문서 -->
+                    <article class="project-card">
+                        <a href="5주차 과제 2545094학번 전세은_2.pptx" onclick="handlePptClick(event)" class="project-thumb" style="text-decoration: none;" title="클릭하여 5주차 과제 PPT 파일 열기">
+                            <div class="ppt-preview-mock">
+                                <span class="ppt-label">5주차 과제 · 프레젠테이션 (6 Slides)</span>
+                                <h4>AI와 함께 성장하는<br>제과제빵학과 학생</h4>
+                                <p>2545094학번 전세은</p>
+                                <span style="margin-top: 12px; font-size: 0.8rem; font-weight: 700; color: var(--primary-brown); background: rgba(255,255,255,0.8); padding: 4px 12px; border-radius: 50px;">📂 클릭하여 발표자료 열기</span>
+                            </div>
+                        </a>
+                        <div class="project-body">
+                            <div>
+                                <div class="project-meta">결과물 02 · 문서 / PPT (Document) · 활용 AI: Copilot</div>
+                                <h3 class="project-title">5주차 과제 자기소개 PPT</h3>
+                                <p class="project-desc">
+                                    생성형 AI <strong>Copilot</strong>을 활용해 제작한 발표자료로, About Me, Baking Skills, My Strength, AI × Baking, My Dream을 정리한 6페이지 분량의 자기소개 PPT입니다.
+                                </p>
+                            </div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <a href="5주차 과제 2545094학번 전세은_2.pptx" onclick="handlePptClick(event)" class="btn btn-primary" style="flex: 1;">📂 원본 PPT 열기</a>
+                                <button class="btn btn-outline" onclick="openModal('modal2')">슬라이드 전체 보기</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 최종 목표 로드맵 (My Dream) -->
+        <section id="dream" style="background-color: var(--bg-accent);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">MY DREAM</span>
+                    <h2 class="section-title">"나만의 디저트 브랜드 만들기"</h2>
+                    <p class="section-desc">창의적인 디저트를 만드는 파티시에를 목표로 합니다.</p>
+                </div>
+
+                <div class="dream-grid">
+                    <div class="dream-step">
+                        <span class="step-num">1</span>
+                        <h3>🍰 시그니처 디저트 개발</h3>
+                        <p>신제품 디저트 개발 및 시즌 메뉴 기획</p>
+                    </div>
+                    <div class="dream-step">
+                        <span class="step-num">2</span>
+                        <h3>🏪 디저트 팝업 스토어 운영</h3>
+                        <p>나만의 디저트 팝업 스토어 운영</p>
+                    </div>
+                    <div class="dream-step">
+                        <span class="step-num">3</span>
+                        <h3>🚀 AI를 활용한 베이커리 브랜드 성장</h3>
+                        <p>AI와 함께 성장하는 디저트 브랜드</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 연락처 섹션 (Contact) -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-box">
+                    <span class="section-badge">CONTACT</span>
+                    <h2 class="section-title">연락처</h2>
+                    <p class="section-desc">
+                        아래 이메일 또는 전화번호로 연락해 주세요.
+                    </p>
+                    <div class="contact-items">
+                        <button class="contact-chip" onclick="copyText('2545094@hj.ac.kr')">
+                            ✉️ 2545094@hj.ac.kr (클릭하여 복사)
+                        </button>
+                        <button class="contact-chip" onclick="copyText('010-7529-3201')">
+                            📞 010-7529-3201 (클릭하여 복사)
+                        </button>
+                        <span class="contact-chip" style="cursor: default;">
+                            🎓 제과제빵학과 · 2545094 전세은
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <p>© 2026 전세은 (2545094). All rights reserved. | Built with HTML, CSS & JS for GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- 복사 알림 토스트 -->
+    <div id="toast" class="toast">클립보드에 복사되었습니다!</div>
+
+    <!-- 결과물 1 상세 모달 -->
+    <div id="modal1" class="modal-overlay" onclick="closeModalOnBg(event, 'modal1')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal1')">✕</button>
+            <span class="section-badge">결과물 01 상세</span>
+            <h3 style="color: var(--primary-brown); font-size: 1.4rem; margin-bottom: 14px;">파티시에 캐릭터 일러스트</h3>
+            <ul class="info-list">
+                <li><strong>활용 AI:</strong> 제미나이 (Gemini)</li>
+                <li><strong>구성 요소:</strong> 크루아상 트레이를 든 파티시에 캐릭터, 딸기 케이크, 거품기, 밀대, 짤주머니, 계량컵, 오븐 장갑, 밀가루 등 베이킹 도구 일러스트</li>
+                <li><strong>특징:</strong> 따뜻한 베이지/브라운 톤의 일러스트 작품</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 결과물 2 상세 모달 -->
+    <div id="modal2" class="modal-overlay" onclick="closeModalOnBg(event, 'modal2')">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal2')">✕</button>
+            <span class="section-badge">결과물 02 상세 (6 Slides)</span>
+            <h3 style="color: var(--primary-brown); font-size: 1.4rem; margin-bottom: 14px;">5주차 과제: 자기소개 프레젠테이션</h3>
+            <p style="color: var(--text-muted); margin-bottom: 14px;">
+                <strong>활용 AI:</strong> Copilot<br>
+                <strong>파일명:</strong> 5주차 과제 2545094학번 전세은_2.pptx (총 6슬라이드)
+            </p>
+            <ul class="info-list" style="margin-bottom: 20px;">
+                <li><strong>1p (표지):</strong> AI와 함께 성장하는 제과제빵학과 학생 - Dessert Creator in Progress</li>
+                <li><strong>2p (About Me):</strong> 전공 소개, 신제품 개발 관심사, 팝업 스토어 목표</li>
+                <li><strong>3p (Baking Skills):</strong> 반죽·발효·굽기·데코레이션·레시피 표준화 역량</li>
+                <li><strong>4p (My Strength):</strong> 메뉴 기획력, 반복 실습, 실패 레시피의 데이터화</li>
+                <li><strong>5p (AI × Baking):</strong> ChatGPT, Claude, Gemini, NotebookLM, Kling, Copilot 활용법</li>
+                <li><strong>6p (My Dream):</strong> 나만의 디저트 브랜드 런칭 3단계 비전</li>
+            </ul>
+            <a href="5주차 과제 2545094학번 전세은_2.pptx" onclick="handlePptClick(event)" class="btn btn-primary" style="width: 100%;">📂 원본 PPT 파일 다운로드 (GitHub 업로드 시 작동)</a>
+        </div>
+    </div>
+
+    <!-- 순수 JavaScript (모달 제어 및 클립보드 복사) -->
+    <script>
+        function handlePptClick(event) {
+            // 현재 미리보기 환경(srcdoc 등)에서는 로컬 pptx 파일이 존재하지 않으므로 안내 후 슬라이드 모달을 열어줍니다.
+            if (window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.protocol === 'data:') {
+                event.preventDefault();
+                openModal('modal2');
+                showToast('미리보기 창에서는 슬라이드 요약으로 열립니다. GitHub에 파일을 함께 올리면 원본이 다운로드됩니다!');
+            }
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('active');
+        }
+
+        function closeModalOnBg(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`'${text}' 복사 완료!`);
+            } catch (err) {
+                showToast('복사에 실패했습니다.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
